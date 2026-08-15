@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Review {{ book.title }}</title>
+</head>
+<body>
+
+    <h1>⭐ Review: {{ book.title }}</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Rating:</label>
+
+        <select name="rating" required>
+            <option value="">Select Rating</option>
+            <option value="1">⭐ 1</option>
+            <option value="2">⭐⭐ 2</option>
+            <option value="3">⭐⭐⭐ 3</option>
+            <option value="4">⭐⭐⭐⭐ 4</option>
+            <option value="5">⭐⭐⭐⭐⭐ 5</option>
+        </select>
+
+        <br><br>
+
+        <label>Comment:</label><br>
+
+        <textarea
+            name="comment"
+            rows="5"
+            cols="50"
+            required
+            placeholder="Write your review">
+        </textarea>
+
+        <br><br>
+
+        <button type="submit">Submit Review</button>
+    </form>
+
+    <hr>
+
+    <h2>Customer Reviews</h2>
+
+    {% for review in reviews %}
+
+        <div>
+            <p>
+                <strong>{{ review.user.username }}</strong>
+            </p>
+
+            <p>
+                Rating: {{ review.rating }}/5
+            </p>
+
+            <p>{{ review.comment }}</p>
+
+            <hr>
+        </div>
+
+    {% empty %}
+
+        <p>No reviews yet.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'book_detail' book.slug %}">
+        ← Back to Book
+    </a>
+
+</body>
+</html>

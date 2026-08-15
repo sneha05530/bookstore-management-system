@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Books - BookNest</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+        }
+
+        nav {
+            background: #222;
+            padding: 18px 40px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 25px;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .books {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #4b6cb7;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/">📚 BookNest</a>
+    <a href="/">Home</a>
+    <a href="/books/">Books</a>
+    <a href="/cart/">Cart</a>
+    <a href="/orders/">Orders</a>
+</nav>
+
+<div class="container">
+
+    <h1>📚 All Books</h1>
+
+    <form method="GET">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search books..."
+            value="{{ request.GET.search|default:'' }}"
+        >
+
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+
+    <div class="books">
+
+        {% for book in books %}
+
+        <div class="card">
+
+            <h2>{{ book.title }}</h2>
+
+            <p>
+                <strong>Author:</strong>
+                {{ book.author.name }}
+            </p>
+
+            <p>
+                <strong>Genre:</strong>
+                {{ book.genre.name }}
+            </p>
+
+            <p class="price">
+                ₹{{ book.get_discount_price }}
+            </p>
+
+            <p>
+                Stock: {{ book.stock }}
+            </p>
+
+            <a
+                class="btn"
+                href="{% url 'book_detail' book.slug %}"
+            >
+                View Book
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No books found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

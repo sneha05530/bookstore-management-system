@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+</head>
+<body>
+
+    <h1>🛒 Checkout</h1>
+
+    <h2>Order Summary</h2>
+
+    {% for item in items %}
+        <p>
+            {{ item.book.title }} -
+            Quantity: {{ item.quantity }} -
+            ₹{{ item.get_total }}
+        </p>
+    {% endfor %}
+
+    <h2>Total: ₹{{ total }}</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <h3>Shipping Address</h3>
+
+        <textarea
+            name="shipping_address"
+            rows="5"
+            cols="40"
+            required
+            placeholder="Enter your complete shipping address">
+        </textarea>
+
+        <h3>Payment Method</h3>
+
+        <select name="payment_method" required>
+            <option value="">Select Payment Method</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Place Order</button>
+    </form>
+
+    <br>
+
+    <a href="/cart/">← Back to Cart</a>
+
+</body>
+</html>
